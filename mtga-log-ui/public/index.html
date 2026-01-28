@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTGA Log</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOPO -->
+  <div class="top-bar">
+    <button id="analyze-btn">ANALISAR LOG</button>
+  </div>
+
+  <!-- RESULTADOS (inicialmente oculto) -->
+  <div id="results-section" class="hidden">
+    <!-- RESUMO -->
+    <div class="section-title">RESUMO DA SESSÃO</div>
+    <div class="summary">
+      <div id="partidas">Partidas: 0</div>
+      <div id="vd">Vitórias: 0 | Derrotas: 0</div>
+      <div id="winrate">Winrate: 0%</div>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div class="section-title">HISTÓRICO DE PARTIDAS</div>
+    <div class="match-container" id="historico">
+      <!-- Cartões de partida serão inseridos aqui -->
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

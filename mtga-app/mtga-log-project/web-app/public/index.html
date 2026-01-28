@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTGA Log Analyzer - Web</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="header">
+      <h1><i class="fas fa-dragon"></i> MTGA Log Analyzer</h1>
+      <p class="subtitle">Analisador de logs do Magic: The Gathering Arena</p>
+    </header>
+
+    <!-- Painel de Controle -->
+    <div class="control-panel">
+      <button id="analyze-btn" class="btn btn-primary">
+        <i class="fas fa-chart-line"></i> Analisar Log
+      </button>
+      <div class="status" id="status">
+        <i class="fas fa-info-circle"></i>
+        <span id="status-text">Pronto para analisar</span>
+      </div>
+    </div>
+
+    <!-- Resumo -->
+    <div id="results-section" class="hidden">
+      <h2 class="section-title">Resumo da Sessão</h2>
+      <div class="summary">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+          <div class="stat-value" id="partidas">0</div>
+          <div class="stat-label">Partidas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon victory"><i class="fas fa-trophy"></i></div>
+          <div class="stat-value" id="wins">0</div>
+          <div class="stat-label">Vitórias</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon defeat"><i class="fas fa-skull-crossbones"></i></div>
+          <div class="stat-value" id="losses">0</div>
+          <div class="stat-label">Derrotas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
+          <div class="stat-value" id="winrate">0%</div>
+          <div class="stat-label">Winrate</div>
+        </div>
+      </div>
+
+      <!-- Histórico -->
+      <h2 class="section-title">Histórico de Partidas</h2>
+      <div class="match-container" id="historico">
+        <div class="empty-state" id="empty-state">
+          <i class="fas fa-inbox"></i>
+          <h3>Nenhuma partida encontrada</h3>
+          <p>Clique em "Analisar Log" para começar</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Analisando log...</div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+      <p>MTGA Log Analyzer &copy; 2024 - Versão Web</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

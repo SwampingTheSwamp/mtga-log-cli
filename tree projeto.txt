@@ -1,0 +1,9 @@
+Tree pre juncao com tela de exibicao:
+mtga-log-ui/
+├── server.js
+├── logPath.js
+└── public/
+    ├── index.html
+    ├── style.css
+    └── script.js
+    

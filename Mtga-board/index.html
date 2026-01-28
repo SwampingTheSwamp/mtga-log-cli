@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>MTGA Replay</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="board">
+
+    <!-- Campo do Oponente -->
+    <div class="player-field opponent">
+        <div class="field-title">Oponente</div>
+        <div class="battlefield" id="opponent-field"></div>
+    </div>
+
+    <!-- Letreiro de Turno / Fase -->
+    <div class="turn-banner">
+        <span class="turn" id="turn-number">Turno 3</span>
+        <span class="phase" id="phase-name">Fase de Combate</span>
+    </div>
+
+    <!-- Campo do Jogador -->
+    <div class="player-field player">
+        <div class="field-title">Você</div>
+        <div class="battlefield" id="player-field"></div>
+    </div>
+
+    <!-- Mão do Jogador -->
+    <div class="hand-section">
+        <div class="hand-header">
+            Sua Mão (<span id="hand-count">6</span>)
+        </div>
+        <div class="hand-cards" id="player-hand"></div>
+    </div>
+
+</div>
+
+<!-- Stack / Mensagens (popup) -->
+<div class="overlay hidden" id="stack-overlay"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTGA Game Analyzer - Campo de Batalha</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Cabeçalho -->
+        <header class="game-header">
+            <div class="game-info">
+                <h1><i class="fas fa-dragon"></i> MTGA Game Analyzer</h1>
+
+            </div><div class="game-mode"><i class="fa-brands fa-wizards-of-the-coast"></i>Standard</div>
+            <div class="game-controls">
+                <button class="btn" id="back-btn">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </button>
+                <button class="btn btn-primary" id="analyze-btn">
+                    <i class="fas fa-chart-line"></i> Análise Detalhada
+                </button>
+            </div>
+        </header>
+
+        <!-- Área de statos do oponente -->
+        <div class="player-stats">
+            <div>Cartas na mao 5</div>
+            <div><i class='fas fa-skull-crossbones'></i>5</div>
+            <div>Cartas no exilio 1</div>
+            <div>Cartas no deck 50</div>
+            <div>Poison 0</div>
+            <div><i class="fa-solid fa-user"></i> 20</div>
+        </div>
+
+        <div>
+            <div>   
+                <!-- FASEs -->
+                <div class="fase-stats">
+                <div>Fases do Turno</div>
+                <div class="phase-column">
+        
+        <!-- FASE INICIAL -->
+        <div class="phase phase-inicio active">
+            <div class="phase-title">
+                <i class="fas fa-sun"></i>
+                Fase Inicial
+            </div>
+            <div class="subphases">
+                <div class="subphase active">Desvira</div>
+                <div class="subphase">Manutenção</div>
+                <div class="subphase">Compra</div>
+            </div>
+        </div>
+        
+        <!-- FASE PRINCIPAL PRÉ-COMBATE -->
+        <div class="phase phase-precombate">
+            <div class="phase-title">
+                <i class="fas fa-hand-paper"></i>
+                Fase Principal
+            </div>
+        </div>
+        
+        <!-- FASE DE COMBATE -->
+        <div class="phase phase-combate">
+            <div class="phase-title">
+                <i class="fas fa-fist-raised"></i>
+                Combate
+            </div>
+            <div class="subphases">
+                <div class="subphase">Início do Combate</div>
+                <div class="subphase">Declaração de Atacantes</div>
+                <div class="subphase">Declaração de Bloqueadores</div>
+                <div class="subphase">Dano de Combate</div>
+                <div class="subphase">Fim do Combate</div>
+            </div>
+        </div>
+        
+        <!-- FASE PRINCIPAL PÓS-COMBATE -->
+        <div class="phase phase-poscombate">
+            <div class="phase-title">
+                <i class="fas fa-hand-paper"></i>
+                Fase Principal
+            </div>
+        </div>
+        
+        <!-- FASE FINAL -->
+        <div class="phase phase-fim">
+            <div class="phase-title">
+                <i class="fas fa-moon"></i>
+                Fase Final
+            </div>
+            <div class="subphases">
+                <div class="subphase">Final</div>
+                <div class="subphase">Limpeza</div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Indicador da fase atual -->
+    <div class="current-phase-status">
+        <i class="fas fa-arrow-right"></i> Fase Atual: Desvira
+    </div>
+</div>
+                
+<div class="opponent-field">
+    <!-- Área de lands (topo) -->
+    <div class="field-container">
+        <div class="field-lands-row">
+            <div class="field-label">LANDS</div>
+            <div class="field-cards" id="opponent-lands-cards">
+                <!-- Cards de land serão inseridos aqui -->
+                <div class="empty-area">
+                    <i class="fas fa-mountain"></i>
+                    <span>Sem lands</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linha principal -->
+        <div class="field-main-row">
+            <!-- Área de criaturas (esquerda) -->
+            <div class="creatures-area">
+                <div class="field-cards" id="opponent-creatures-cards">
+                    <!-- Cards de criaturas serão inseridos aqui -->
+                    <div class="empty-area">
+                        <i class="fas fa-dragon"></i>
+                        <span>Sem criaturas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outras áreas (direita) -->
+            <div class="other-areas-container">
+                <!-- Área de artefatos -->
+                <div class="field-area artifacts-area">
+                    <div class="field-label">ARTEFATOS</div>
+                    <div class="field-cards" id="opponent-artifacts-cards">
+                        <!-- Cards de artefatos serão inseridos aqui -->
+                        <div class="empty-area">
+                            <i class="fas fa-cog"></i>
+                            <span>Sem artefatos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de encantamentos -->
+                <div class="field-area enchantments-area">
+                    <div class="field-label">ENCANTAMENTOS</div>
+                    <div class="field-cards" id="opponent-enchantments-cards">
+                        <!-- Cards de encantamentos serão inseridos aqui -->
+                        <div class="empty-area">
+                            <i class="fas fa-scroll"></i>
+                            <span>Sem encantamentos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de planeswalkers -->
+                <div class="field-area planeswalkers-area">
+                    <div class="field-label">PLANESWALKERS</div>
+                    <div class="field-cards" id="opponent-planeswalkers-cards">
+                        <!-- Cards de planeswalkers serão inseridos aqui -->
+                        <div class="empty-area">
+                            <i class="fas fa-user-astronaut"></i>
+                            <span>Sem planeswalkers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de batalhas -->
+                <div class="field-area battles-area">
+                    <div class="field-label">BATALHAS</div>
+                    <div class="field-cards" id="opponent-battles-cards">
+                        <!-- Cards de batalhas serão inseridos aqui -->
+                        <div class="empty-area">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Sem batalhas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status do campo -->
+    <div class="field-status">
+        <div class="field-stat">
+            <i class="fas fa-layer-group"></i>
+            <span>Total no campo: <span id="opponent-field-total">0</span></span>
+        </div>
+        <div class="field-stat">
+            <i class="fas fa-eye"></i>
+            <span>Visíveis: <span id="opponent-visible-cards">0</span></span>
+        </div>
+        <div class="field-stat">
+            <i class="fas fa-sync-alt"></i>
+            <span>Viradas: <span id="opponent-tapped-cards">0</span></span>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para detalhes da carta -->
+<div class="field-modal" id="field-card-modal">
+    <div class="field-modal-content">
+        <div class="field-modal-header">
+            <h3 id="field-modal-title">Detalhes da Carta</h3>
+            <button class="field-modal-close" id="field-modal-close">&times;</button>
+        </div>
+        <div class="field-modal-body">
+            <img id="field-modal-image" src="" alt="Card Image" class="field-modal-card-img">
+            <div class="field-modal-info">
+                <div class="field-modal-card-name" id="field-modal-card-name">Nome da Carta</div>
+                <div class="field-modal-card-type" id="field-modal-card-type">Tipo</div>
+                <div class="field-modal-card-text" id="field-modal-card-text">Texto da carta...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="player-field">
+    <!-- Área superior: criaturas + outras áreas -->
+    <div class="player-field-container">
+        <div class="player-main-row">
+            <!-- Área de criaturas (esquerda) -->
+            <div class="player-creatures-area">
+                <div class="player-field-cards" id="player-creatures-cards">
+                    <!-- Cards de criaturas serão inseridos aqui -->
+                    <div class="player-empty-area">
+                        <i class="fas fa-dragon"></i>
+                        <span>Sem criaturas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outras áreas (direita) -->
+            <div class="player-other-areas-container">
+                <!-- Área de artefatos -->
+                <div class="player-field-area player-artifacts-area">
+                    <div class="player-field-label">SEUS ARTEFATOS</div>
+                    <div class="player-field-cards" id="player-artifacts-cards">
+                        <!-- Cards de artefatos serão inseridos aqui -->
+                        <div class="player-empty-area">
+                            <i class="fas fa-cog"></i>
+                            <span>Sem artefatos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de encantamentos -->
+                <div class="player-field-area player-enchantments-area">
+                    <div class="player-field-label">SEUS ENCANTAMENTOS</div>
+                    <div class="player-field-cards" id="player-enchantments-cards">
+                        <!-- Cards de encantamentos serão inseridos aqui -->
+                        <div class="player-empty-area">
+                            <i class="fas fa-scroll"></i>
+                            <span>Sem encantamentos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de planeswalkers -->
+                <div class="player-field-area player-planeswalkers-area">
+                    <div class="player-field-label">SEUS PLANESWALKERS</div>
+                    <div class="player-field-cards" id="player-planeswalkers-cards">
+                        <!-- Cards de planeswalkers serão inseridos aqui -->
+                        <div class="player-empty-area">
+                            <i class="fas fa-user-astronaut"></i>
+                            <span>Sem planeswalkers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de batalhas -->
+                <div class="player-field-area player-battles-area">
+                    <div class="player-field-label">SUAS BATALHAS</div>
+                    <div class="player-field-cards" id="player-battles-cards">
+                        <!-- Cards de batalhas serão inseridos aqui -->
+                        <div class="player-empty-area">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Sem batalhas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área inferior: lands -->
+        <div class="player-lands-row">
+            <div class="player-field-cards" id="player-lands-cards">
+                <!-- Cards de land serão inseridos aqui -->
+                <div class="player-empty-area">
+                    <i class="fas fa-mountain"></i>
+                    <span>Sem lands</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área de mana do jogador -->
+    <div class="player-mana-area">
+        <div class="mana-crystal mana-white" data-count="2" title="Mana Branca">
+            <i class="fas fa-sun"></i>
+        </div>
+        <div class="mana-crystal mana-blue" data-count="3" title="Mana Azul">
+            <i class="fas fa-tint"></i>
+        </div>
+        <div class="mana-crystal mana-black" data-count="1" title="Mana Preta">
+            <i class="fas fa-skull"></i>
+        </div>
+        <div class="mana-crystal mana-red" data-count="2" title="Mana Vermelha">
+            <i class="fas fa-fire"></i>
+        </div>
+        <div class="mana-crystal mana-green" data-count="0" title="Mana Verde">
+            <i class="fas fa-leaf"></i>
+        </div>
+        <div class="mana-crystal mana-colorless" data-count="1" title="Mana Incolor">
+            <i class="fas fa-circle"></i>
+        </div>
+    </div>
+
+    <!-- Botões de ação do jogador -->
+    <div class="player-action-buttons">
+        <button class="player-action-btn" id="player-tap-btn">
+            <i class="fas fa-sync-alt"></i> Virar
+        </button>
+        <button class="player-action-btn" id="player-attack-btn">
+            <i class="fas fa-fist-raised"></i> Atacar
+        </button>
+        <button class="player-action-btn" id="player-block-btn">
+            <i class="fas fa-shield-alt"></i> Bloquear
+        </button>
+        <button class="player-action-btn secondary" id="player-sacrifice-btn">
+            <i class="fas fa-skull-crossbones"></i> Sacrificar
+        </button>
+    </div>
+
+    <!-- Status do campo do jogador -->
+    <div class="player-field-status">
+        <div class="player-field-stat">
+            <i class="fas fa-layer-group"></i>
+            <span>Total no campo: <span id="player-field-total">0</span></span>
+        </div>
+        <div class="player-field-stat">
+            <i class="fas fa-hand-paper"></i>
+            <span>Mão: <span id="player-hand-size">7</span></span>
+        </div>
+        <div class="player-field-stat">
+            <i class="fas fa-sync-alt"></i>
+            <span>Viradas: <span id="player-tapped-cards">0</span></span>
+        </div>
+        <div class="player-field-stat">
+            <i class="fas fa-gem"></i>
+            <span>Mana: <span id="player-total-mana">9</span></span>
+        </div>
+    </div>
+
+    <!-- Indicadores de controle -->
+    <div class="player-control-indicators">
+        <div class="control-indicator">
+            <i class="fas fa-bolt" style="color: #f1c40f;"></i>
+            <span>Ímpeto: <span id="player-haste-count">0</span></span>
+        </div>
+        <div class="control-indicator">
+            <i class="fas fa-shield-alt" style="color: #3498db;"></i>
+            <span>Proteção: <span id="player-protection-count">0</span></span>
+        </div>
+        <div class="control-indicator">
+            <i class="fas fa-running" style="color: #2ecc71;"></i>
+            <span>Vigilância: <span id="player-vigilance-count">0</span></span>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para detalhes da carta do jogador -->
+<div class="player-modal" id="player-card-modal">
+    <div class="player-modal-content">
+        <div class="player-modal-header">
+            <h3 id="player-modal-title">Sua Carta</h3>
+            <button class="player-modal-close" id="player-modal-close">&times;</button>
+        </div>
+        <div class="player-modal-body">
+            <img id="player-modal-image" src="" alt="Card Image" class="player-modal-card-img">
+            <div class="player-modal-info">
+                <div class="player-modal-card-name" id="player-modal-card-name">Nome da Carta</div>
+                <div class="player-modal-card-type" id="player-modal-card-type">Tipo</div>
+                <div class="player-modal-card-text" id="player-modal-card-text">Texto da carta...</div>
+            </div>
+            <div class="player-modal-actions">
+                <button class="modal-action-btn primary" id="modal-cast-btn">
+                    <i class="fas fa-magic"></i> Conjurar
+                </button>
+                <button class="modal-action-btn secondary" id="modal-tap-btn">
+                    <i class="fas fa-sync-alt"></i> Virar
+                </button>
+                <button class="modal-action-btn secondary" id="modal-close-btn">
+                    <i class="fas fa-times"></i> Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- Área de statos do jogador -->
+        <div class="player-stats">
+            <div>Cartas na mao </div>
+            <div>Cartas no cemitario</div>
+            <div>Cartas no exilio</div>
+            <div>Cartas no deck</div>
+            <div>Poison</div>
+            <div>vida</div>
+        </div>
+
+        <!-- Área de Mão do Jogador -->
+        <div class="hand-section">
+            <div class="hand-header">
+                <span>Sua Mão</span>
+                <span class="hand-count">(<span id="hand-card-count">6</span> cartas)</span>
+            </div>
+            <div class="hand-cards" id="player-hand-cards">
+                <!-- Cards da mão serão inseridos via JS -->
+            </div>
+                    <!-- Linha do Tempo/Turnos -->
+        <div class="turn-tracker">
+            <div class="turn-controls">
+                <button class="turn-btn" id="prev-turn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="turn-display">
+                    <span class="turn-label">TURNO</span>
+                    <span class="turn-number" id="turn-number">3</span>
+                    <span class="phase-label" id="phase-label">Fase Principal</span>
+                </div>
+                <button class="turn-btn" id="next-turn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+
+
+        </div>
+
+
+
+            
+        
+                 
+        
+
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
